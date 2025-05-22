@@ -34,24 +34,24 @@ async function run() {
 
 
 
-
-
-
-
-
-
-
     const recipesCollections = client.db("bites").collection("recipes");
 
     // Get all recipes__
     app.get("/all-recipes", async (req, res) => {
-      const result = await recipesCollections.find().toArray();
+      const categoryName = req.query;
+      let query = {};
+
+      if (categoryName.category !== "All") {
+        query = categoryName;
+      }
+
+      const result = await recipesCollections.find(query).toArray();
       res.send(result);
     });
 
     // Get limited recipes__
     app.get("/top-recipes", async (req, res) => {
-      const query = { "like_count": -1 };
+      const query = { like_count: -1 };
       const result = await recipesCollections
         .find()
         .sort(query)
@@ -79,6 +79,17 @@ async function run() {
 
 
 
+
+
+
+
+
+
+
+
+
+
+    
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
