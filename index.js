@@ -60,7 +60,12 @@ async function run() {
       res.send(result);
     });
 
-
+    // Post new recipes___
+    app.post("/add-recipes", async (req, res) => {
+      const newRecipesData = req.body;
+      const result = await recipesCollections.insertOne(newRecipesData);
+      res.send(result);
+    })
 
 
 
