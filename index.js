@@ -67,7 +67,13 @@ async function run() {
       res.send(result);
     })
 
-
+    // Get use recipes__
+    app.get("/my-recipes/:email", async (req, res) => {
+      const email = req.params.email;
+      const query = {user_email: email};
+      const result = await recipesCollections.find(query).toArray();
+      res.send(result);
+    })
 
 
 
