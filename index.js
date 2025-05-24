@@ -25,15 +25,6 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 
-
-
-
-
-
-
-
-
-
     const recipesCollections = client.db("bites").collection("recipes");
 
     // Get all recipes__
@@ -65,61 +56,55 @@ async function run() {
       const newRecipesData = req.body;
       const result = await recipesCollections.insertOne(newRecipesData);
       res.send(result);
-    })
+    });
 
     // Get use recipes__
     app.get("/my-recipes/:email", async (req, res) => {
       const email = req.params.email;
-      const query = {user_email: email};
+      const query = { user_email: email };
       const result = await recipesCollections.find(query).toArray();
       res.send(result);
-    })
+    });
 
     // Get recipe data__
     app.get("/recipe-data/:id", async (req, res) => {
       const id = req.params.id;
-      const query = {_id: new ObjectId(id)};
+      const query = { _id: new ObjectId(id) };
       const result = await recipesCollections.findOne(query);
       res.send(result);
-    })
+    });
 
     // Update recipe data__
     app.put("/recipe-update-data/:id", async (req, res) => {
       const recipeId = req.params.id;
-      const filter = {_id: new ObjectId(recipeId)}
+      const filter = { _id: new ObjectId(recipeId) };
       const recipeData = req.body;
       const updatedDoc = {
-        $set: recipeData
-      }
-      const result = await recipesCollections.updateOne(filter, updatedDoc)
+        $set: recipeData,
+      };
+      const result = await recipesCollections.updateOne(filter, updatedDoc);
       res.send(result);
-    })
+    });
 
+    // Update recipe like__
+    app.patch("/recipe-like-count/:id", async (req, res) => {
+      const recipeId = req.params.id;
+      const likeCount = Number(req.body.like_count);
+      const filter = { _id: new ObjectId(recipeId) };
+      const updatedDoc = {
+        $set: { like_count: likeCount },
+      };
+      const result = await recipesCollections.updateOne(filter, updatedDoc);
+      res.send(result);
+    });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
+    // Delete recipe__
+    app.delete("/recipe-delete/:id", async (req, res) => {
+      const recipeId = req.params.id;
+      const query = { _id: new ObjectId(recipeId) };
+      const result = await recipesCollections.deleteOne(query);
+      res.send(result);
+    });
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
