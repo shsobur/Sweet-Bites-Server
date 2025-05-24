@@ -3,7 +3,7 @@ const app = express();
 const cors = require("cors");
 require("dotenv").config();
 const port = process.env.PORT || 5000;
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 
 // MongoDB Connection__
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.g4yea9q.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
@@ -75,6 +75,25 @@ async function run() {
       res.send(result);
     })
 
+    // Get recipe data__
+    app.get("/recipe-data/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = {_id: new ObjectId(id)};
+      const result = await recipesCollections.findOne(query);
+      res.send(result);
+    })
+
+    // Update recipe data__
+    app.put("/recipe-update-data/:id", async (req, res) => {
+      const recipeId = req.params.id;
+      const filter = {_id: new ObjectId(recipeId)}
+      const recipeData = req.body;
+      const updatedDoc = {
+        $set: recipeData
+      }
+      const result = await recipesCollections.updateOne(filter, updatedDoc)
+      res.send(result);
+    })
 
 
 
