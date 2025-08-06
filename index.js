@@ -23,7 +23,7 @@ app.use(express.json());
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    // await client.connect();
 
     const recipesCollections = client.db("bites").collection("recipes");
 
@@ -61,7 +61,7 @@ async function run() {
       }
     });
 
-    // Post new recipes___
+    // Post new recipes__
     app.post("/add-recipes", async (req, res) => {
       try {
         const newRecipesData = req.body;
@@ -147,10 +147,10 @@ async function run() {
     });
 
     // Send a ping to confirm a successful connection
-    await client.db("admin").command({ ping: 1 });
-    console.log(
-      "Pinged your deployment. You successfully connected to MongoDB!"
-    );
+    // await client.db("admin").command({ ping: 1 });
+    // console.log(
+    //   "Pinged your deployment. You successfully connected to MongoDB!"
+    // );
   } finally {
     // Ensures that the client will close when you finish/error
     // await client.close();
